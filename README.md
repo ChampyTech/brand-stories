@@ -4,11 +4,11 @@ A responsive bilingual collection of 106 brand-name origin stories.
 
 ## Files
 
-- `index.html` — page structure, including the floating story panel
-- `styles.css` — responsive layout, enhanced card hover effects and pointer glow
-- `app.js` — search, language switching, pointer interaction and story modal
-- `brands.json` — the full brand catalogue, with Italian and English copy for every story and extra fact
-- `translations.json` — interface translations for Italian and English
+- `index.html`: page structure, including the floating story panel
+- `styles.css`: responsive layout, enhanced card hover effects and pointer glow
+- `app.js`: search, language switching, pointer interaction and story modal
+- `brands.json`: the full brand catalogue, with Italian and English copy for every story and extra fact
+- `translations.json`: interface translations for Italian and English
 
 ## Run locally
 
