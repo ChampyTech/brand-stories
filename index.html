@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="Le storie e le origini dei nomi dei brand più famosi del mondo.">
+  <title>Brand Stories: Le storie dietro i grandi nomi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="top-search">
+    <div class="top-search-inner">
+      <div class="search-shell">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.1 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="searchInput" type="search" placeholder="Cerca un brand..." autocomplete="off" spellcheck="false" aria-label="Cerca un brand">
+        <button id="clearSearch" class="clear-search" type="button" aria-label="Cancella ricerca" hidden>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="language-switch" role="group" aria-label="Lingua del sito">
+        <button class="language-button is-active" type="button" data-language="it" aria-pressed="true">IT</button>
+        <button class="language-button" type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <section class="intro" aria-labelledby="pageTitle">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span id="eyebrowText">LE STORIE DIETRO I MARCHI</span></div>
+      <h1 id="pageTitle"><span id="headingLine1">Ogni nome</span><br><span id="headingLine2">ha una storia.</span></h1>
+      <p id="introCopy" class="intro-copy">Dalle intuizioni casuali agli acronimi geniali: scopri da dove arrivano i nomi dei brand che conosci.</p>
+      <div class="count-wrap">
+        <span class="count-dot"></span>
+        <span id="brandCount" class="brand-count" aria-live="polite">Caricamento…</span>
+      </div>
+    </section>
+
+    <section id="collection" class="collection" aria-label="Raccolta di brand">
+      <div id="brandGrid" class="brand-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-symbol">?</div>
+        <h2 id="emptyTitle">Nessun brand trovato</h2>
+        <p id="emptyText">Prova con un altro nome o una parola diversa.</p>
+      </div>
+      <div id="errorState" class="error-state" hidden>
+        <h2 id="errorTitle">Impossibile caricare le storie</h2>
+        <p id="errorText">Avvia il sito tramite un server locale e ricarica la pagina.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><span id="footerText">Un progetto realizzato da</span> <a href="https://github.com/ChampyTech" target="_blank" rel="noopener noreferrer">ChampyTech</a>.</span>
+    <span class="footer-mark" aria-hidden="true">BS<span>®</span></span>
+  </footer>
+
+  <div id="storyOverlay" class="story-overlay" aria-hidden="true">
+    <article id="storyPanel" class="story-panel" role="dialog" aria-modal="true" aria-labelledby="modalBrandName" tabindex="-1">
+      <div class="modal-topline">
+        <span id="modalCategory" class="modal-category"></span>
+        <span id="modalIndex" class="modal-index" aria-hidden="true">STORIA DEL BRAND</span>
+      </div>
+      <div id="modalMonogram" class="modal-monogram" aria-hidden="true"></div>
+      <h2 id="modalBrandName"></h2>
+      <div class="origin-block">
+        <span id="storyLabel" class="block-label">IN BREVE</span>
+        <h3 id="modalOrigin"></h3>
+      </div>
+      <section class="story-section" aria-labelledby="storySectionTitle">
+        <h3 class="detail-section-heading">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5A3.5 3.5 0 0 1 8 2h12v17H8a3.5 3.5 0 0 0-3.5 3v-16.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.5 19.5A3.5 3.5 0 0 1 8 16h12M8 6h8M8 10h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span id="storySectionTitle">LA STORIA DEL NOME</span>
+        </h3>
+        <p id="modalStory" class="modal-story"></p>
+      </section>
+      <section id="modalFactSection" class="fact-section" aria-labelledby="factSectionTitle" hidden>
+        <h3 class="detail-section-heading fact-heading">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="factSectionTitle">CURIOSITÀ EXTRA</span>
+        </h3>
+        <p id="modalFact" class="modal-fact"></p>
+      </section>
+      <a id="modalSource" class="source-link" href="#" target="_blank" rel="noopener noreferrer">
+        <span id="modalSourceLabel">Leggi la fonte</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+  </div>
+</body>
+</html>
