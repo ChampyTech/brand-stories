@@ -6,21 +6,23 @@ const emptyState = document.querySelector('#emptyState');
 const errorState = document.querySelector('#errorState');
 const overlay = document.querySelector('#storyOverlay');
 const panel = document.querySelector('#storyPanel');
+const closeStoryButton = document.querySelector('#closeStory');
 const languageButtons = [...document.querySelectorAll('[data-language]')];
 
 let brands = [];
 let translations = {};
-let language = 'it';
+let language = 'en';
+const LANGUAGE_STORAGE_KEY = 'brandStoriesLanguageV2';
 let lastFocusedElement = null;
 
 const palettes = [
-  ['rgba(194,240,106,.12)', '#d9efb2'],
-  ['rgba(117,169,235,.14)', '#c7dcff'],
-  ['rgba(235,163,117,.13)', '#ffd7bd'],
-  ['rgba(191,147,235,.14)', '#e3ceff'],
-  ['rgba(118,208,183,.13)', '#c2f2e3'],
-  ['rgba(232,133,162,.13)', '#ffd0de'],
-  ['rgba(226,203,119,.13)', '#f4e8b3']
+  ['linear-gradient(135deg, #ffb52e 0%, #ed4e3d 100%)', '#fff'],
+  ['linear-gradient(135deg, #e9447c 0%, #405ce8 100%)', '#fff'],
+  ['linear-gradient(135deg, #5f9cf3 0%, #e7c84e 100%)', '#fff'],
+  ['linear-gradient(135deg, #16b9a2 0%, #087d70 100%)', '#fff'],
+  ['linear-gradient(135deg, #8265ef 0%, #d64d94 100%)', '#fff'],
+  ['linear-gradient(135deg, #e74b58 0%, #a9193d 100%)', '#fff'],
+  ['linear-gradient(135deg, #28b4d7 0%, #2460b9 100%)', '#fff']
 ];
 
 function t(key) {
@@ -40,10 +42,15 @@ function normalize(value) {
 }
 
 function getMonogram(name) {
+  const key = normalize(name);
+  const signatureMarks = {
+    'aldi': 'AI', 'ikea': 'IK', '3m': '3M', 'at&t': 'AT', 'h&m': 'H&M',
+    'bmw': 'BMW', 'dhl': 'DHL', 'ups': 'UPS', 'bbc': 'BBC', 'ibm': 'IBM', 'lg': 'LG'
+  };
+  if (signatureMarks[key]) return signatureMarks[key];
   const cleaned = name.replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
-  const words = cleaned.split(/\s+/).filter(Boolean);
-  if (words.length > 1) return `${words[0][0]}${words[1][0]}`.toUpperCase();
-  return (words[0] || name).slice(0, 2).toUpperCase();
+  const firstWord = cleaned.split(/\s+/).filter(Boolean)[0];
+  return (firstWord || name).slice(0, 1).toUpperCase();
 }
 
 function getPalette(index) {
@@ -75,11 +82,11 @@ function createCard(brand, index) {
   const monogram = document.createElement('span');
   monogram.className = 'brand-monogram';
   monogram.textContent = getMonogram(brand.name);
-  const arrow = document.createElement('span');
-  arrow.className = 'card-arrow';
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '↗';
-  top.append(monogram, arrow);
+  const year = document.createElement('span');
+  year.className = 'brand-year';
+  year.textContent = brand.year ? String(brand.year) : '';
+  if (!brand.year) year.hidden = true;
+  top.append(monogram, year);
 
   const name = document.createElement('span');
   name.className = 'card-name';
@@ -87,11 +94,24 @@ function createCard(brand, index) {
   const origin = document.createElement('span');
   origin.className = 'card-origin';
   origin.textContent = field(brand, 'origin');
+
+  const footer = document.createElement('span');
+  footer.className = 'card-footer';
   const category = document.createElement('span');
   category.className = 'card-category';
   category.textContent = field(brand, 'category');
+  const discover = document.createElement('span');
+  discover.className = 'card-discover';
+  discover.append(document.createTextNode(t('discover')));
+  const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chevron.setAttribute('viewBox', '0 0 24 24');
+  chevron.setAttribute('fill', 'none');
+  chevron.setAttribute('aria-hidden', 'true');
+  chevron.innerHTML = '<path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />';
+  discover.append(chevron);
+  footer.append(category, discover);
 
-  button.append(top, name, origin, category);
+  button.append(top, name, origin, footer);
   button.addEventListener('click', () => openStory(brand, index, button));
   button.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
@@ -100,9 +120,9 @@ function createCard(brand, index) {
     const y = (event.clientY - rect.top) / rect.height;
     button.style.setProperty('--mx', `${x * 100}%`);
     button.style.setProperty('--my', `${y * 100}%`);
-    const tiltX = (0.5 - y) * 5.2;
-    const tiltY = (x - 0.5) * 5.2;
-    button.style.transform = `perspective(1000px) translateY(-9px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.025)`;
+    const tiltX = (0.5 - y) * 4.2;
+    const tiltY = (x - 0.5) * 4.2;
+    button.style.transform = `perspective(1100px) translateY(-8px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.018)`;
   });
   button.addEventListener('pointerleave', () => {
     button.style.transform = '';
@@ -159,8 +179,17 @@ function openStory(brand, index, trigger) {
   document.querySelector('#modalFact').textContent = fact;
 
   const source = document.querySelector('#modalSource');
-  source.href = brand.url;
+  const sourceUrl = typeof brand.url === 'string' ? brand.url.trim() : '';
+  if (/^https?:\/\//i.test(sourceUrl)) {
+    source.href = sourceUrl;
+    source.hidden = false;
+  } else {
+    source.hidden = true;
+    source.removeAttribute('href');
+  }
   document.querySelector('#modalSourceLabel').textContent = t('source');
+  closeStoryButton.setAttribute('aria-label', t('closeStory'));
+  closeStoryButton.title = t('closeStory');
 
   overlay.classList.add('is-open');
   overlay.setAttribute('aria-hidden', 'false');
@@ -199,13 +228,12 @@ function applyLanguage(nextLanguage) {
   document.querySelector('#storyLabel').textContent = t('originLabel');
   document.querySelector('#storySectionTitle').textContent = t('storySectionTitle');
   document.querySelector('#factSectionTitle').textContent = t('factSectionTitle');
-  document.querySelector('#modalIndex').textContent = t('storyIndex');
   languageButtons.forEach((button) => {
     const active = button.dataset.language === language;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
   });
-  try { localStorage.setItem('brandStoriesLanguage', language); } catch { /* Storage may be disabled. */ }
+  try { localStorage.setItem(LANGUAGE_STORAGE_KEY, language); } catch { /* Storage may be disabled. */ }
   filterBrands();
   // Refresh an already-open story in the newly selected language.
   const openName = document.querySelector('#modalBrandName').textContent;
@@ -244,6 +272,7 @@ clearSearch.addEventListener('click', () => {
   searchInput.focus();
 });
 languageButtons.forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
+closeStoryButton.addEventListener('click', closeStory);
 
 overlay.addEventListener('click', (event) => {
   if (event.target === overlay) closeStory();
@@ -272,7 +301,7 @@ window.addEventListener('pointermove', (event) => {
 window.addEventListener('pointerleave', () => document.body.classList.remove('pointer-active'));
 
 try {
-  const savedLanguage = localStorage.getItem('brandStoriesLanguage');
+  const savedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
   if (savedLanguage === 'it' || savedLanguage === 'en') language = savedLanguage;
-} catch { /* Use Italian when storage is unavailable. */ }
+} catch { /* Use English when storage is unavailable. */ }
 init();
