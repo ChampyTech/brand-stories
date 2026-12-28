@@ -1,27 +1,29 @@
 # Brand Stories
 
-A responsive bilingual collection of 117 brand-name origin stories.
+A bilingual web collection exploring the origins, stories, and curiosities behind famous brand names. Brand Stories lets visitors browse and search through a curated directory of well-known brands, switch between **English (`EN`)** and **Italian (`IT`)**, and open a detailed story view for any selected brand.
 
-## Files
+## Project Structure
 
-- `index.html` — page structure and floating story panel
-- `styles.css` — responsive layout, card styling, hover effects and pointer glow
-- `app.js` — search, language switching and story modal
-- `brands.json` — the brand catalogue with Italian and English copy
-- `translations.json` — interface translations for Italian and English
-
-## Run locally
-
-The site loads JSON files with `fetch`, so use a local web server rather than opening the page directly as `file://`.
-
-```bash
-python -m http.server 8000
+```text
+.
+├── index.html          # Page markup, SVG refraction filter, and story modal
+├── styles.css          # Styling, glass effects, responsive layout, and animations
+├── app.js              # Data loading, search, localization, and modal transitions
+├── brands.json         # Brand entries and localized content
+└── translations.json   # UI strings for English and Italian
 ```
 
-Then visit `http://localhost:8000`.
+## Running Locally
 
-## Add a brand
+Because `app.js` loads `brands.json` and `translations.json` via `fetch()`, open the project through a local HTTP server rather than `file://`:
 
-Append an object to the array in `brands.json`. Required fields are `name`, `category`, `origin`, `story`, `tag`, `year`, and an `en` object containing English versions of the text fields. `fact` and `url` are optional: omit `fact` when there is no useful extra detail, and omit `url` when there is no reliable source link to share.
+```bash
+# Using Python 3
+python3 -m http.server 8080
+```
 
-The URL is shown only when it is a valid HTTP(S) link. The catalogue currently contains 117 brands.
+Then visit `http://localhost:8080` in your browser.
+
+## Author
+
+Created by [ChampyTech](https://github.com/ChampyTech).
